@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Personality | Your Music DNA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Hero / Landing -->
+        <header class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 15C8 15 9.5 13 12 13C14.5 13 16 15 16 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M6 11C6 11 8.5 8.5 12 8.5C15.5 8.5 18 11 18 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M4 7.5C4 7.5 7 4.5 12 4.5C17 4.5 20 7.5 20 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="logo-text">Spotify Personality</span>
+                </div>
+                <h1 class="hero-title">Your Music DNA,<br><span class="gradient-text">Decoded.</span></h1>
+                <p class="hero-subtitle">Spotify Wrapped wishes it could do this. See the stats they won't show you.</p>
+                <button class="cta-btn" id="startBtn">
+                    <span>Analyze My Taste</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                <p class="demo-note">Demo mode - simulated listening data</p>
+            </div>
+        </header>
+
+        <!-- Loading State -->
+        <section class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="dna-helix">
+                    <div class="helix-strand"></div>
+                    <div class="helix-strand"></div>
+                </div>
+                <p class="loading-text" id="loadingText">Analyzing your listening patterns...</p>
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <main class="dashboard" id="dashboard">
+            <nav class="dashboard-nav">
+                <span class="nav-brand">Your Music DNA</span>
+                <button class="share-all-btn" id="shareAllBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+                    </svg>
+                    Share All
+                </button>
+            </nav>
+
+            <div class="cards-grid">
+                <!-- Personality Shift Card -->
+                <div class="stat-card card-personality" id="cardPersonality">
+                    <div class="card-badge">Personality Shift</div>
+                    <div class="card-content">
+                        <h2 class="card-title">Your Vibe Evolution</h2>
+                        <div class="personality-timeline" id="personalityTimeline"></div>
+                        <p class="card-insight" id="personalityInsight"></p>
+                    </div>
+                    <button class="card-share-btn" data-card="cardPersonality">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Guilty Pleasure Score -->
+                <div class="stat-card card-guilty" id="cardGuilty">
+                    <div class="card-badge">Guilty Pleasure</div>
+                    <div class="card-content">
+                        <h2 class="card-title">Shame Score</h2>
+                        <div class="guilt-meter" id="guiltMeter">
+                            <div class="guilt-ring">
+                                <svg viewBox="0 0 200 200">
+                                    <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+                                    <circle cx="100" cy="100" r="85" fill="none" stroke="url(#guiltGradient)" stroke-width="12" stroke-linecap="round" id="guiltCircle" stroke-dasharray="534" stroke-dashoffset="534"/>
+                                    <defs>
+                                        <linearGradient id="guiltGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:#ff6b9d"/>
+                                            <stop offset="100%" style="stop-color:#c44dff"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="guilt-score" id="guiltScore">0</div>
+                            </div>
+                        </div>
+                        <p class="card-insight" id="guiltyInsight"></p>
+                        <div class="guilty-tracks" id="guiltyTracks"></div>
+                    </div>
+                    <button class="card-share-btn" data-card="cardGuilty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Genre Loyalty vs Exploration -->
+                <div class="stat-card card-loyalty" id="cardLoyalty">
+                    <div class="card-badge">Genre DNA</div>
+                    <div class="card-content">
+                        <h2 class="card-title">Loyalty vs Exploration</h2>
+                        <div class="loyalty-viz" id="loyaltyViz"></div>
+                        <div class="loyalty-ratio" id="loyaltyRatio"></div>
+                        <p class="card-insight" id="loyaltyInsight"></p>
+                    </div>
+                    <button class="card-share-btn" data-card="cardLoyalty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Time of Day Patterns -->
+                <div class="stat-card card-time" id="cardTime">
+                    <div class="card-badge">Time Warp</div>
+                    <div class="card-content">
+                        <h2 class="card-title">2AM You vs 8AM You</h2>
+                        <div class="time-comparison" id="timeComparison"></div>
+                        <p class="card-insight" id="timeInsight"></p>
+                    </div>
+                    <button class="card-share-btn" data-card="cardTime">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Music Twin -->
+                <div class="stat-card card-twin" id="cardTwin">
+                    <div class="card-badge">Music Twin</div>
+                    <div class="card-content">
+                        <h2 class="card-title">Your Sound-Alike</h2>
+                        <div class="twin-reveal" id="twinReveal"></div>
+                        <p class="card-insight" id="twinInsight"></p>
+                    </div>
+                    <button class="card-share-btn" data-card="cardTwin">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+
+                <!-- Listening Clock -->
+                <div class="stat-card card-clock" id="cardClock">
+                    <div class="card-badge">Listening Clock</div>
+                    <div class="card-content">
+                        <h2 class="card-title">Your 24-Hour Soundtrack</h2>
+                        <div class="clock-viz" id="clockViz"></div>
+                        <p class="card-insight" id="clockInsight"></p>
+                    </div>
+                    <button class="card-share-btn" data-card="cardClock">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <p>Spotify Personality - Demo Mode</p>
+                <p class="footer-sub">Not affiliated with Spotify. Built for fun.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
